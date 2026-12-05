@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareConnect</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+      background: #eef3f6;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(125deg, #0b4f4a 0%, #0f766e 55%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(11, 79, 74, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.4px;
+      font-weight: 800;
+    }
+    .hero .disclaimer {
+      font-size: 13px;
+      color: #ccfbf1;
+      margin: 0;
+      max-width: 560px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dde5ec;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      border-color: #bfd0de;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+    .card.top-pick {
+      background: linear-gradient(140deg, #ecfdf5 0%, #ffffff 55%, #fffbeb 100%);
+      border: 2px solid #0f766e;
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.16);
+    }
+    .card.booking-highlight {
+      border: 2px solid #0284c7;
+      background: #f0f9ff;
+    }
+    .top-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #5eead4;
+    }
+    .badge-number-one {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+    .badge-gold-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rank-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .top-pick .facility-title {
+      font-size: 19px;
+      color: #064e3b;
+    }
+    .facility-title {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .specialist-box {
+      margin-top: 11px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0f766e;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .top-pick .specialist-box {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      border-left-color: #047857;
+    }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 14px 0 6px;
+    }
+    label:first-child { margin-top: 0; }
+    select, input, button {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .pill {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .pill:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    .pill.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+    button.primary {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 16px;
+      margin-top: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+    button.primary:hover {
+      background: linear-gradient(90deg, #115e59, #0f766e);
+      transform: translateY(-1px);
+    }
+    button.secondary {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    button.secondary:hover { background: #e2e8f0; }
+    button.book-btn {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #0284c7;
+      color: #ffffff;
+      border: 1px solid #0284c7;
+      cursor: pointer;
+    }
+    button.book-btn:hover { background: #0369a1; }
+    .top-pick button.secondary {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .top-pick button.secondary:hover {
+      background: #115e59;
+    }
+    .badge-emerg {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .badge-routine {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .badge-match {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+      margin-left: 7px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .actions a {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+      padding: 4px 6px;
+    }
+    .actions a:hover { text-decoration: underline; }
+    pre.prep-box {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div>
+      <h2>CareConnect</h2>
+      <p class="disclaimer">Care navigation, pre-visit OPD token booking &amp; visit preparation—not a medical diagnosis.</p>
+    </div>
+    <span class="hero-pill">24 Facilities • EN / KN / HI</span>
+  </div>
+
+  <form class="card" id="prepForm">
+    <label for="place">Search Place in Karnataka</label>
+    <input
+      id="place"
+      type="text"
+      list="karnatakaPlaces"
+      placeholder="Type any place—e.g., Bengaluru, Mangaluru, Mysuru, Hubballi, Udupi, or leave blank for all"
+    />
+    <datalist id="karnatakaPlaces">
+      <option value="Bengaluru"></option>
+      <option value="Mangaluru"></option>
+      <option value="Badagayedapadavu"></option>
+      <option value="Moodbidri"></option>
+      <option value="Mysuru"></option>
+      <option value="Hubballi"></option>
+      <option value="Belagavi"></option>
+      <option value="Shivamogga"></option>
+      <option value="Udupi"></option>
+    </datalist>
+
+    <div class="pills" id="placePills">
+      <button type="button" class="pill" data-place="">All Karnataka (24)</button>
+      <button type="button" class="pill" data-place="Bengaluru">Bengaluru</button>
+      <button type="button" class="pill" data-place="Mangaluru">Mangaluru</button>
+      <button type="button" class="pill" data-place="Mysuru">Mysuru</button>
+      <button type="button" class="pill" data-place="Hubballi">Hubballi</button>
+      <button type="button" class="pill" data-place="Udupi">Udupi</button>
+    </div>
+
+    <label for="lang">Language</label>
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="kn">Kannada (ಕನ್ನಡ)</option>
+      <option value="hi">Hindi (हिन्दी)</option>
+    </select>
+
+    <label for="concern">Your Necessity / Concern</label>
+    <input id="concern" type="text" placeholder="e.g., heart checkup, pregnancy care, child fever, blood test, or ಎದೆ ನೋವು" />
+
+    <div class="pills" id="needPills">
+      <button type="button" class="pill need-pill" data-need="general fever checkup">General / Fever</button>
+      <button type="button" class="pill need-pill" data-need="pregnancy and maternity care">Maternity / Women</button>
+      <button type="button" class="pill need-pill" data-need="child fever and pediatric care">Child / Pediatric</button>
+      <button type="button" class="pill need-pill" data-need="heart and cardiac care">Heart / Cardiac</button>
+      <button type="button" class="pill need-pill" data-need="breathing and lung checkup">Breathing / Chest</button>
+      <button type="button" class="pill need-pill" data-need="blood test and lab diagnostics">Lab / Blood Test</button>
+    </div>
+
+    <button type="submit" class="primary">Find Hospitals &amp; Visit Prep</button>
+  </form>
+
+  <div id="bookingBox"></div>
+  <div id="prepCardBox"></div>
+  <div id="output"></div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    document.querySelectorAll("#placePills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#placePills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        document.getElementById("place").value = pill.getAttribute("data-place");
+      });
+    });
+
+    document.querySelectorAll("#needPills .need-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#needPills .need-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        document.getElementById("concern").value = pill.getAttribute("data-need");
+      });
+    });
+
+    function openBookingForm(facilityId, facilityName, specialistName, lang, concern) {
+      const today = new Date().toISOString().split("T")[0];
+      const box = document.getElementById("bookingBox");
+      box.scrollIntoView({ behavior: "smooth" });
+      box.innerHTML = `
+        <form class="card booking-highlight" id="confirmBookingForm">
+          <strong>Book Pre-Visit OPD Slot — ${facilityName}</strong>
+          <div class="meta">Unit / Specialist: ${specialistName}</div>
+          <div class="grid-2">
+            <div>
+              <label for="patientName">Patient Name</label>
+              <input id="patientName" type="text" required placeholder="Enter full name" />
+            </div>
+            <div>
+              <label for="patientPhone">Mobile Number</label>
+              <input id="patientPhone" type="tel" required placeholder="e.g., 9876543210" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="visitDate">Preferred Date</label>
+              <input id="visitDate" type="date" required value="${today}" min="${today}" />
+            </div>
+            <div>
+              <label for="visitSlot">Preferred Time Slot</label>
+              <select id="visitSlot">
+                <option value="Morning OPD (09:30 AM - 12:30 PM)">Morning OPD (09:30 AM - 12:30 PM)</option>
+                <option value="Afternoon OPD (02:00 PM - 04:30 PM)">Afternoon OPD (02:00 PM - 04:30 PM)</option>
+                <option value="Evening / Urgent Triage (05:00 PM - 08:00 PM)">Evening / Urgent Triage (05:00 PM - 08:00 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="book-btn">Confirm OPD Token</button>
+            <button type="button" class="secondary" id="cancelBookingBtn">Cancel</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById("cancelBookingBtn").addEventListener("click", () => {
+        box.innerHTML = "";
+      });
+
+      document.getElementById("confirmBookingForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const res = await fetch(`${API_BASE}/api/appointments/book`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            facility_id: facilityId,
+            patient_name: document.getElementById("patientName").value,
+            phone: document.getElementById("patientPhone").value,
+            preferred_date: document.getElementById("visitDate").value,
+            preferred_slot: document.getElementById("visitSlot").value,
+            concern,
+            lang
+          })
+        });
+        const booked = await res.json();
+        box.innerHTML = `
+          <div class="card booking-highlight">
+            <span class="badge-routine">BOOKED • TOKEN ${booked.booking_id}</span>
+            <h3 style="margin: 10px 0 4px;">${booked.facility_name}</h3>
+            <div class="meta"><strong>Patient:</strong> ${booked.patient_name} (${booked.phone})</div>
+            <div class="meta"><strong>Unit / Specialist:</strong> ${booked.department_specialist}</div>
+            <div class="meta"><strong>Date &amp; Slot:</strong> ${booked.preferred_date} • ${booked.preferred_slot}</div>
+            <div class="meta"><strong>Carry:</strong> ${booked.documents_to_carry.join(", ")}</div>
+            <p class="meta" style="margin-top: 8px;">${booked.note}</p>
+          </div>
+        `;
+      });
+    }
+
+    async function loadPrepCard(facilityId, lang, place) {
+      const url = `${API_BASE}/api/facilities/${encodeURIComponent(facilityId)}/prep-card?lang=${encodeURIComponent(lang)}&place=${encodeURIComponent(place)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      const container = document.getElementById("prepCardBox");
+      container.innerHTML = `
+        <div class="card">
+          <strong>Visit Prep Card — ${data.facility_name}</strong>
+          <pre class="prep-box" id="shareTextContent">${data.shareable_text}</pre>
+          <div class="actions">
+            <button type="button" class="secondary" id="copyPrepBtn">Copy Prep Card</button>
+            <a href="${data.maps_url}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("copyPrepBtn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(data.shareable_text);
+        document.getElementById("copyPrepBtn").textContent = "Copied!";
+      });
+    }
+
+    document.getElementById("prepForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const place = document.getElementById("place").value;
+      const lang = document.getElementById("lang").value;
+      const concern = document.getElementById("concern").value;
+
+      document.getElementById("prepCardBox").innerHTML = "";
+      document.getElementById("bookingBox").innerHTML = "";
+
+      const res = await fetch(`${API_BASE}/api/navigation/prepare`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ place, lang, concern })
+      });
+      const data = await res.json();
+
+      const badgeClass = data.urgency_level === "emergency" ? "badge-emerg" : "badge-routine";
+      const docs = (data.preparation?.documents_to_carry || []).join(", ");
+      const notes = (data.preparation?.prep_notes || []).join(" • ");
+      const questions = (data.preparation?.questions_for_doctor || []).join(" • ");
+      const placeNotice = data.matched_exact_place
+        ? `Showing ${data.recommended_facilities.length} facilities for "${data.place}"`
+        : `Showing ${data.recommended_facilities.length} facilities across Karnataka`;
+
+      const facilitiesHtml = (data.recommended_facilities || []).map((f) => {
+        const isTop = Boolean(f.is_top_pick);
+        const matchTag = (f.matched_services && f.matched_services.length)
+          ? `<span class="badge-match">Matches: ${f.matched_services.join(", ")}</span>`
+          : "";
+
+        const topHeader = isTop
+          ? `
+            <div class="top-banner">
+              <span class="badge-number-one">★ ${f.highlight_badge || "#1 Top Pick"}</span>
+              <span class="badge-gold-tag">Best Fit for ${data.place || "Karnataka"}</span>
+            </div>
+          `
+          : "";
+
+        const rankPrefix = isTop ? "" : `<span class="rank-pill">#${f.rank || ""}</span>`;
+        const specName = f.recommended_specialist ? f.recommended_specialist.name : "General OPD Duty Doctor";
+
+        const specialistHtml = f.recommended_specialist
+          ? `<div class="specialist-box"><strong>Recommended Unit / Specialist:</strong> ${f.recommended_specialist.name} <em>(${f.recommended_specialist.specialty})</em></div>`
+          : "";
+
+        return `
+          <div class="card ${isTop ? "top-pick" : ""}">
+            ${topHeader}
+            <div>
+              ${rankPrefix}<span class="facility-title">${f.name}</span>${matchTag}
+            </div>
+            <div class="meta">${f.distance_km} km • ${f.open_status?.status_label || f.hours} • ${f.facility_type}</div>
+            <div class="meta">${f.address} • ${f.phone}</div>
+            ${specialistHtml}
+            <p style="margin: 10px 0 4px;">${f.prep_hint || ""}</p>
+            <div class="actions">
+              <button type="button" class="book-btn book-slot-btn" data-id="${f.id}" data-name="${f.name}" data-spec="${specName}">Book OPD Slot</button>
+              <button type="button" class="secondary prep-card-btn" data-id="${f.id}">Visit Prep Card</button>
+              <a href="${f.maps_url}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("output").innerHTML = `
+        <div class="card">
+          <span class="${badgeClass}">${(data.urgency_level || "routine").toUpperCase()}</span>
+          <div class="meta" style="margin-top: 8px;">${placeNotice}</div>
+          <p style="margin-top: 8px;">${data.preparation?.guidance || ""}</p>
+          <div class="meta"><strong>Documents to carry:</strong> ${docs}</div>
+          <div class="meta"><strong>Before visiting:</strong> ${notes}</div>
+          <div class="meta"><strong>Questions for doctor:</strong> ${questions}</div>
+        </div>
+        ${facilitiesHtml}
+      `;
+
+      document.querySelectorAll(".book-slot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openBookingForm(
+            btn.getAttribute("data-id"),
+            btn.getAttribute("data-name"),
+            btn.getAttribute("data-spec"),
+            lang,
+            concern
+          );
+        });
+      });
+
+      document.querySelectorAll(".prep-card-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadPrepCard(btn.getAttribute("data-id"), lang, place);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePath AI — Multilingual Healthcare Chat</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #060a12; color: #e2e8f0; display: flex; justify-content: center; height: 100vh; }
+    .chat-container { width: 100%; max-width: 720px; background: #0f172a; display: flex; flex-direction: column; border-left: 1px solid #1e293b; border-right: 1px solid #1e293b; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55); }
+    .header { background: linear-gradient(135deg, #0b192c, #172554); color: #f8fafc; padding: 16px 20px; border-bottom: 1px solid #1e3a8a; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .header h2 { margin: 0 0 4px; font-size: 1.2rem; }
+    .header p { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+    .new-chat-btn { background: rgba(30, 58, 138, 0.55); color: #f8fafc; border: 1px solid #3b82f6; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .new-chat-btn:hover { background: #1e40af; }
+    .lang-bar { background: #0b1324; padding: 10px 20px; border-bottom: 1px solid #1e293b; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.88rem; color: #cbd5e1; }
+    .lang-select { padding: 7px 12px; border: 1px solid #2563eb; border-radius: 8px; background: #111c33; color: #f1f5f9; font-size: 0.88rem; outline: none; cursor: pointer; }
+    .lang-select:focus { border-color: #60a5fa; }
+    .lang-hint { color: #94a3b8; font-size: 0.8rem; }
+    .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; background: #090e1a; }
+    .msg { max-width: 82%; padding: 12px 16px; border-radius: 14px; line-height: 1.45; font-size: 0.95rem; }
+    .user { align-self: flex-end; background: #1d4ed8; color: #ffffff; border-bottom-right-radius: 4px; }
+    .bot { align-self: flex-start; background: #131c31; color: #f1f5f9; border: 1px solid #1e293b; border-bottom-left-radius: 4px; }
+    .transcript-note { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; font-style: italic; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #172554; color: #93c5fd; border: 1px solid #1e3a8a; }
+    .urgent { background: #451a03; color: #fcd34d; border-color: #92400e; }
+    .emergency { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+    .localized-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid #24324d; font-size: 0.9rem; color: #e2e8f0; }
+    .localized-item { margin-top: 6px; }
+    .input-area { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid #1e293b; background: #0f172a; align-items: center; }
+    input[type="text"] { flex: 1; padding: 12px 14px; border: 1px solid #24324d; border-radius: 10px; font-size: 0.95rem; background: #090e1a; color: #f8fafc; outline: none; }
+    input[type="text"]::placeholder { color: #64748b; }
+    input[type="text"]:focus { border-color: #3b82f6; }
+    .mic-btn { background: #172554; color: #93c5fd; border: 1px solid #1e3a8a; width: 44px; height: 42px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+    .mic-btn:hover { background: #1e3a8a; color: #ffffff; }
+    .mic-btn.recording { background: #dc2626; border-color: #ef4444; color: #ffffff; width: auto; padding: 0 14px; }
+    button[type="submit"] { background: #1d4ed8; color: #ffffff; border: none; height: 42px; padding: 0 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    button[type="submit"]:hover { background: #2563eb; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">
+      <div>
+        <h2>CarePath AI</h2>
+        <p>Type or speak in English, Kannada, or Hindi to find the right care</p>
+      </div>
+      <button type="button" class="new-chat-btn" id="newChatBtn">New Chat</button>
+    </div>
+
+    <div class="lang-bar">
+      <label for="langSelect"><strong>Reply in:</strong></label>
+      <select id="langSelect" class="lang-select">
+        <option value="en-IN,kn-IN,hi-IN" selected>English + ಕನ್ನಡ + हिंदी (Default)</option>
+        <option value="en-IN">English only</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="hi-IN">हिंदी (Hindi)</option>
+        <option value="ml-IN">മലയാളം (Malayalam)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+      </select>
+      <span class="lang-hint">English reply is always shown</span>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">Hi! Type or tap the mic icon to speak your symptoms and city in any language.</div>
+    </div>
+
+    <form class="input-area" id="chatForm">
+      <input type="text" id="userInput" placeholder="Type your message here..." />
+      <button type="button" class="mic-btn" id="micBtn" title="Record voice" aria-label="Record voice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </button>
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const MIC_ICON_SVG = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <line x1="12" y1="19" x2="12" y2="23"></line>
+        <line x1="8" y1="23" x2="16" y2="23"></line>
+      </svg>
+    `;
+
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const newChatBtn = document.getElementById("newChatBtn");
+    const langSelect = document.getElementById("langSelect");
+
+    function createSessionId() {
+      return "sess_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    let sessionId = createSessionId();
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function getSelectedLangs() {
+      const chosen = langSelect.value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!chosen.includes("en-IN")) chosen.unshift("en-IN");
+      return chosen;
+    }
+
+    function addBubble(html, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.innerHTML = html;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+      return div;
+    }
+
+    function renderBotResponse(bubble, data) {
+      const urgencyClass = data.intent_data.urgency === "emergency" ? "emergency" : (data.intent_data.urgency === "urgent" ? "urgent" : "");
+      let localizedHtml = "";
+      if (data.replies_localized) {
+        for (const [lang, reply] of Object.entries(data.replies_localized)) {
+          if (lang !== "en-IN") {
+            localizedHtml += `<div class="localized-item"><strong>${lang}:</strong> ${reply}</div>`;
+          }
+        }
+      }
+      const heardHtml = data.transcript ? `<div class="transcript-note">Heard: "${data.transcript}"</div>` : "";
+
+      bubble.innerHTML = `
+        ${heardHtml}
+        <div class="badges">
+          <span class="badge">Dept: ${data.intent_data.care_type}</span>
+          <span class="badge">City: ${data.intent_data.city}</span>
+          <span class="badge ${urgencyClass}">Urgency: ${data.intent_data.urgency}</span>
+        </div>
+        <div>${data.reply_english}</div>
+        ${localizedHtml ? `<div class="localized-box">${localizedHtml}</div>` : ""}
+      `;
+    }
+
+    newChatBtn.addEventListener("click", () => {
+      sessionId = createSessionId();
+      messages.innerHTML = `<div class="msg bot">Started a new chat! Type or tap the mic icon to speak your symptoms and city.</div>`;
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const selectedLangs = getSelectedLangs();
+      addBubble(text, "user");
+      input.value = "";
+      sendBtn.disabled = true;
+      micBtn.disabled = true;
+      const loadingBubble = addBubble("Analyzing & translating...", "bot");
+
+      try {
+        const res = await fetch("http://127.0.0.1:8001/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text,
+            languages: selectedLangs,
+            session_id: sessionId
+          })
+        });
+        const data = await res.json();
+        renderBotResponse(loadingBubble, data);
+      } catch (err) {
+        loadingBubble.textContent = "Could not connect to backend. Make sure uvicorn is running on 127.0.0.1:8001.";
+      } finally {
+        sendBtn.disabled = false;
+        micBtn.disabled = false;
+      }
+    });
+
+    micBtn.addEventListener("click", async () => {
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) audioChunks.push(event.data);
+          };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(track => track.stop());
+            const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const ext = audioBlob.type.includes("ogg") ? "ogg" : "webm";
+            const formData = new FormData();
+            formData.append("audio", audioBlob, `voice.${ext}`);
+            formData.append("languages", getSelectedLangs().join(","));
+            formData.append("session_id", sessionId);
+
+            addBubble("Voice message sent", "user");
+            sendBtn.disabled = true;
+            micBtn.disabled = true;
+            const loadingBubble = addBubble("Transcribing & analyzing voice...", "bot");
+
+            try {
+              const res = await fetch("http://127.0.0.1:8001/api/voice-chat", {
+                method: "POST",
+                body: formData
+              });
+              const data = await res.json();
+              renderBotResponse(loadingBubble, data);
+            } catch (err) {
+              loadingBubble.textContent = "Could not process voice message. Check uvicorn and Sarvam STT.";
+            } finally {
+              sendBtn.disabled = false;
+              micBtn.disabled = false;
+            }
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          micBtn.textContent = "Stop";
+          micBtn.classList.add("recording");
+        } catch (err) {
+          addBubble("Microphone permission denied or unavailable in this browser.", "bot");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.innerHTML = MIC_ICON_SVG;
+        micBtn.classList.remove("recording");
+      }
+    });
+  </script>
+</body>
+</html>

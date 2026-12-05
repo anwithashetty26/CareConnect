@@ -1,0 +1,73 @@
+[
+  {
+    "booking_id": "CC1796421349463",
+    "patient_name": "abc",
+    "facility_id": "hosp_24",
+    "hospital": "Udupi District Government Hospital",
+    "doctor": "Pediatrician",
+    "date": "2026-12-08",
+    "time": "4:00 PM",
+    "address": "Ajjarkad, Udupi, Karnataka",
+    "phone": "+91-820-2520420",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=13.3409%2C74.7421",
+    "documents_to_carry": [
+      "ID card",
+      "Past prescriptions or lab reports"
+    ],
+    "prep_hint": "24x7 emergency and general care in Ajjarkad, Udupi"
+  },
+  {
+    "booking_id": "CC1796421564990",
+    "patient_name": "abc",
+    "facility_id": "hosp_15",
+    "hospital": "Rajiv Gandhi Institute of Chest Diseases",
+    "doctor": "General Physician",
+    "date": "2026-12-08",
+    "time": "4:00 PM",
+    "address": "Someshwaranagar, Dharmaram College Post, Bengaluru, Karnataka",
+    "phone": "+91-80-26631923",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+Institute+of+Chest+Diseases%2C+Someshwaranagar%2C+Dharmaram+College+Post%2C+Bengaluru%2C+Karnataka",
+    "documents_to_carry": [
+      "ID card",
+      "Chest X-ray or lung reports if available",
+      "Inhaler/medication list"
+    ],
+    "prep_hint": "Specialized respiratory, asthma, TB, and breathing-care hospital"
+  },
+  {
+    "booking_id": "CC1796444921304",
+    "patient_name": "ihdiutgur",
+    "facility_id": "hosp_02",
+    "hospital": "Wenlock District Hospital",
+    "doctor": "Dermatologist",
+    "date": "2026-12-09",
+    "time": "11:00 AM",
+    "address": "Hampankatta, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-2413931",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wenlock+District+Hospital%2C+Hampankatta%2C+Mangaluru%2C+Dakshina+Kannada%2C+Karnataka",
+    "documents_to_carry": [
+      "ID card",
+      "Any lab reports or referral slips",
+      "Current medication list"
+    ],
+    "prep_hint": "Arrive early for general OPD queues; emergency/casualty is open 24x7"
+  },
+  {
+    "booking_id": "CC1796444923078",
+    "patient_name": "ihdiutgur",
+    "facility_id": "hosp_02",
+    "hospital": "Wenlock District Hospital",
+    "doctor": "Dermatologist",
+    "date": "2026-12-09",
+    "time": "11:00 AM",
+    "address": "Hampankatta, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-2413931",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wenlock+District+Hospital%2C+Hampankatta%2C+Mangaluru%2C+Dakshina+Kannada%2C+Karnataka",
+    "documents_to_carry": [
+      "ID card",
+      "Any lab reports or referral slips",
+      "Current medication list"
+    ],
+    "prep_hint": "Arrive early for general OPD queues; emergency/casualty is open 24x7"
+  }
+]

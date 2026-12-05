@@ -1,0 +1,722 @@
+[
+  {
+    "id": "phc_01",
+    "name": "Badagayedapadavu Primary Health Centre",
+    "facility_type": "PHC",
+    "latitude": 12.952,
+    "longitude": 74.928,
+    "address": "Badagayedapadavu, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-0000001",
+    "hours": "Mon-Sat 09:00 AM - 04:30 PM",
+    "open_hour": 9,
+    "close_hour": 16.5,
+    "is_24x7": false,
+    "urgent_care_ready": false,
+    "services": ["general_opd", "fever_check", "immunization", "maternal_child"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "ABHA/Health card if available"],
+    "prep_notes": [
+      "Note when symptoms started and any medicines already taken",
+      "For urgent chest pain, severe breathing trouble, or heavy bleeding, go to a 24x7 emergency hospital instead"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಬಡಗಯೆಡಪದವು ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "prep_hint": "ಗುರುತಿನ ಚೀಟಿ ಮತ್ತು ಹಳೆಯ ಚೀಟಿಗಳನ್ನು ತೆಗೆದುಕೊಂಡು ಬನ್ನಿ"
+      },
+      "hi": {
+        "name": "बडगयेडपदवु प्राथमिक स्वास्थ्य केंद्र",
+        "prep_hint": "पहचान पत्र और पुराने पर्चे साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_02",
+    "name": "Wenlock District Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 12.8698,
+    "longitude": 74.8431,
+    "address": "Hampankatta, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-2413931",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "cardiology", "neurology", "diagnostics_lab", "pharmacy", "specialist_referral"],
+    "documents_to_carry": ["ID card", "Any lab reports or referral slips", "Current medication list"],
+    "prep_notes": [
+      "Arrive early for general OPD queues; emergency/casualty is open 24x7",
+      "Carry prior medical records if you have ongoing conditions"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ವೆನ್ಲಾಕ್ ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ತುರ್ತು ಸೇವೆ 24x7 ಲಭ್ಯವಿದೆ; ಹಿಂದಿನ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "वेनलॉक जिला अस्पताल",
+        "prep_hint": "आपातकालीन सेवा 24x7 उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "clinic_03",
+    "name": "Kankanady Community Health & Diagnostics",
+    "facility_type": "CHC",
+    "latitude": 12.8754,
+    "longitude": 74.8568,
+    "address": "Kankanady, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-0000003",
+    "hours": "Mon-Sun 08:00 AM - 08:00 PM",
+    "open_hour": 8,
+    "close_hour": 20,
+    "is_24x7": false,
+    "urgent_care_ready": true,
+    "services": ["general_opd", "diagnostics_lab", "x_ray", "pharmacy"],
+    "documents_to_carry": ["ID card", "Doctor's lab/test slip if getting tests"],
+    "prep_notes": [
+      "Ask staff beforehand if fasting is required for blood tests",
+      "This tool helps with care navigation only and does not provide medical diagnosis"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಕಂಕನಾಡಿ ಸಮುದಾಯ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "prep_hint": "ರಕ್ತ ಪರೀಕ್ಷೆಗೆ ಉಪವಾಸ ಅಗತ್ಯವಿದೆಯೇ ಎಂದು ಮೊದಲೇ ಕೇಳಿ"
+      },
+      "hi": {
+        "name": "कंकनाडी सामुदायिक स्वास्थ्य केंद्र",
+        "prep_hint": "रक्त जांच के लिए उपवास जरूरी है या नहीं, पहले पूछ लें"
+      }
+    }
+  },
+  {
+    "id": "chc_04",
+    "name": "Moodbidri Community Health Centre",
+    "facility_type": "CHC",
+    "latitude": 13.0685,
+    "longitude": 74.9936,
+    "address": "Moodbidri, Dakshina Kannada, Karnataka",
+    "phone": "+91-8258-236244",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "Maternal/child card if applicable"],
+    "prep_notes": [
+      "24x7 urgent care available for acute fever, injuries, and maternal needs",
+      "Keep emergency contact phone numbers written down"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಮೂಡುಬಿದಿರೆ ಸಮುದಾಯ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "prep_hint": "24x7 ತುರ್ತು ಚಿಕಿತ್ಸೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "मूदबिद्री सामुदायिक स्वास्थ्य केंद्र",
+        "prep_hint": "24x7 आपातकालीन देखभाल उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "phc_05",
+    "name": "Gurupura Kaikamba Primary Health Centre",
+    "facility_type": "PHC",
+    "latitude": 12.9362,
+    "longitude": 74.9367,
+    "address": "Kaikamba, Gurupura, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-0000005",
+    "hours": "Mon-Sat 09:00 AM - 04:30 PM",
+    "open_hour": 9,
+    "close_hour": 16.5,
+    "is_24x7": false,
+    "urgent_care_ready": false,
+    "services": ["general_opd", "fever_check", "immunization", "pharmacy"],
+    "documents_to_carry": ["ID card", "ABHA/Health card if available", "Previous medication strip/list"],
+    "prep_notes": [
+      "Best suited for routine checkups, mild fever, and vaccinations during daytime hours",
+      "After 4:30 PM, visit a 24x7 CHC or district hospital"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಗುರುಪುರ ಕೈಕಂಬ ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "prep_hint": "ಬೆಳಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 4:30 ರವರೆಗೆ ಸಾಮಾನ್ಯ ತಪಾಸಣೆ ಲಭ್ಯವಿದೆ"
+      },
+      "hi": {
+        "name": "गुरुपुरा कैकंबा प्राथमिक स्वास्थ्य केंद्र",
+        "prep_hint": "सुबह 9 से शाम 4:30 बजे तक सामान्य जांच उपलब्ध है"
+      }
+    }
+  },
+  {
+    "id": "phc_06",
+    "name": "Vamanjoor Primary Health Centre",
+    "facility_type": "PHC",
+    "latitude": 12.9125,
+    "longitude": 74.8965,
+    "address": "Vamanjoor, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-0000006",
+    "hours": "Mon-Sat 09:00 AM - 04:30 PM",
+    "open_hour": 9,
+    "close_hour": 16.5,
+    "is_24x7": false,
+    "urgent_care_ready": false,
+    "services": ["general_opd", "fever_check", "maternal_child", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions"],
+    "prep_notes": [
+      "Carry a list of any drug allergies and ongoing BP/diabetes medicines",
+      "For severe pain or breathing issues, proceed directly to a 24x7 emergency hospital"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ವಾಮಂಜೂರು ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "prep_hint": "ನಿಮ್ಮ ಹಿಂದಿನ ಔಷಧಿಗಳ ವಿವರ ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "वामंजूर प्राथमिक स्वास्थ्य केंद्र",
+        "prep_hint": "अपनी पुरानी दवाइयों की जानकारी और पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_07",
+    "name": "Lady Goschen Government Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 12.8674,
+    "longitude": 74.8419,
+    "address": "Hampankatta, Mangaluru, Dakshina Kannada, Karnataka",
+    "phone": "+91-824-2422217",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "maternal_child", "general_opd", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Mother & Child Protection (MCP) card", "Prior scan/lab reports"],
+    "prep_notes": [
+      "Specialized 24x7 maternal, obstetric, and newborn care facility",
+      "Carry all prior pregnancy/scan files and blood group report"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಲೇಡಿ ಗೋಶನ್ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "24x7 ತಾಯಿ ಮತ್ತು ಮಕ್ಕಳ ತುರ್ತು ಆರೈಕೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "लेडी गोशेन सरकारी अस्पताल",
+        "prep_hint": "24x7 मातृ एवं शिशु आपातकालीन सेवा उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_08",
+    "name": "Victoria Hospital (BMCRI)",
+    "facility_type": "district_hospital",
+    "latitude": 12.9634,
+    "longitude": 77.5754,
+    "address": "Fort Road, Kalasipalya, Bengaluru, Karnataka",
+    "phone": "+91-80-26701150",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "orthopedics", "diagnostics_lab", "pharmacy", "specialist_referral"],
+    "documents_to_carry": ["ID card", "Past prescriptions or discharge summaries", "ABHA/Health card if available"],
+    "prep_notes": [
+      "24x7 emergency and multi-specialty tertiary care in central Bengaluru",
+      "Bring prior medical records and current medication details"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ವಿಕ್ಟೋರಿಯಾ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ಮತ್ತು ಹಳೆಯ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "विक्टोरिया अस्पताल",
+        "prep_hint": "24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र और पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_09",
+    "name": "Bowring and Lady Curzon Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 12.9822,
+    "longitude": 77.6046,
+    "address": "Lady Curzon Road, Shivajinagar, Bengaluru, Karnataka",
+    "phone": "+91-80-25591362",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "fever_check", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "Lab reports if available"],
+    "prep_notes": [
+      "Major 24x7 public general hospital in central Bengaluru",
+      "Arrive early for daytime general OPD registration"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಬೌರಿಂಗ್ ಮತ್ತು ಲೇಡಿ ಕರ್ಜನ್ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ಶಿವಾಜಿನಗರದಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "बॉरिंग और लेडी कर्जन अस्पताल",
+        "prep_hint": "शिवाजीनगर में 24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_10",
+    "name": "K.C. General Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 13.0068,
+    "longitude": 77.5692,
+    "address": "Malleswaram, Bengaluru, Karnataka",
+    "phone": "+91-80-23341771",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "fever_check", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "Lab reports if available"],
+    "prep_notes": [
+      "24x7 casualty and general medicine OPD serving north and west Bengaluru",
+      "Note symptom start time and any medicines already taken"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಕೆ.ಸಿ. ಜನರಲ್ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ಮಲ್ಲೇಶ್ವರಂನಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "के.सी. जनरल अस्पताल",
+        "prep_hint": "मल्लेश्वरम में 24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_11",
+    "name": "Sri Jayadeva Institute of Cardiovascular Sciences",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.9178,
+    "longitude": 77.5997,
+    "address": "Bannerghatta Main Road, Jayanagar 9th Block, Bengaluru, Karnataka",
+    "phone": "+91-80-22977400",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "cardiology", "diagnostics_lab", "specialist_referral"],
+    "documents_to_carry": ["ID card", "ECG or echo reports if available", "Current heart/BP medication list"],
+    "prep_notes": [
+      "24x7 cardiac emergency and heart care center in Bengaluru",
+      "For acute chest pain or breathlessness, proceed directly to cardiac emergency"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಶ್ರೀ ಜಯದೇವ ಹೃದ್ರೋಗ ವಿಜ್ಞಾನ ಸಂಸ್ಥೆ",
+        "prep_hint": "24x7 ಹೃದಯ ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ECG ವರದಿಗಳಿದ್ದರೆ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "श्री जयदेव हृदय रोग संस्थान",
+        "prep_hint": "24x7 हृदय आपातकालीन सेवा उपलब्ध है; पुरानी ECG रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_12",
+    "name": "Vani Vilas Women and Children Hospital",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.9625,
+    "longitude": 77.5748,
+    "address": "K.R. Road, Fort, Bengaluru, Karnataka",
+    "phone": "+91-80-26705206",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "maternal_child", "pediatrics", "immunization", "pharmacy"],
+    "documents_to_carry": ["ID card", "MCP / Pregnancy card", "Prior ultrasound or pediatric records"],
+    "prep_notes": [
+      "Dedicated 24x7 maternity, gynecology, and pediatric care in Bengaluru",
+      "Carry prior pregnancy scans and vaccination records"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ವಾಣಿ ವಿಲಾಸ ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "24x7 ಹೆರಿಗೆ ಮತ್ತು ಮಕ್ಕಳ ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "वाणी विलास महिला एवं बाल अस्पताल",
+        "prep_hint": "24x7 प्रसूति एवं बाल आपातकालीन सेवा उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_13",
+    "name": "Indira Gandhi Institute of Child Health (IGICH)",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.9371,
+    "longitude": 77.5906,
+    "address": "South Hospital Complex, Dharmaram College Post, Bengaluru, Karnataka",
+    "phone": "+91-80-26919200",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "pediatrics", "maternal_child", "fever_check", "diagnostics_lab"],
+    "documents_to_carry": ["Child's vaccination card", "Parent ID card", "Previous pediatric prescriptions"],
+    "prep_notes": [
+      "24x7 specialized pediatric emergency and child care hospital",
+      "Note child's fever duration, fluid intake, and any medicines given"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಇಂದಿರಾ ಗಾಂಧಿ ಮಕ್ಕಳ ಆರೋಗ್ಯ ಸಂಸ್ಥೆ",
+        "prep_hint": "24x7 ಮಕ್ಕಳ ತುರ್ತು ಆರೈಕೆ ಲಭ್ಯವಿದೆ; ಲಸಿಕೆ ಕಾರ್ಡ್ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "इंदिरा गांधी बाल स्वास्थ्य संस्थान",
+        "prep_hint": "24x7 बाल आपातकालीन सेवा उपलब्ध है; टीकाकरण कार्ड साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_14",
+    "name": "NIMHANS (Neurology & Mental Health)",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.9432,
+    "longitude": 77.5969,
+    "address": "Hosur Road, Bengaluru, Karnataka",
+    "phone": "+91-80-26995000",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "neurology", "mental_health", "diagnostics_lab"],
+    "documents_to_carry": ["ID card", "Brain scan / MRI / EEG reports if available", "Current medication list"],
+    "prep_notes": [
+      "24x7 neurological, head injury, seizure, and mental health emergency services",
+      "Carry previous neurology prescriptions and scan films"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ನಿಮ್ಹಾನ್ಸ್ (ನರವಿಜ್ಞಾನ ಮತ್ತು ಮಾನಸಿಕ ಆರೋಗ್ಯ)",
+        "prep_hint": "24x7 ನರವಿಜ್ಞಾನ ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "निम्हान्स (न्यूरोलॉजी एवं मानसिक स्वास्थ्य)",
+        "prep_hint": "24x7 न्यूरोलॉजी आपातकालीन सेवा उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_15",
+    "name": "Rajiv Gandhi Institute of Chest Diseases",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.9378,
+    "longitude": 77.5919,
+    "address": "Someshwaranagar, Dharmaram College Post, Bengaluru, Karnataka",
+    "phone": "+91-80-26631923",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "respiratory", "diagnostics_lab", "x_ray", "pharmacy"],
+    "documents_to_carry": ["ID card", "Chest X-ray or lung reports if available", "Inhaler/medication list"],
+    "prep_notes": [
+      "Specialized respiratory, asthma, TB, and breathing-care hospital",
+      "Bring prior chest X-rays and current inhaler/medication details"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ರಾಜೀವ್ ಗಾಂಧಿ ಎದೆರೋಗಗಳ ಸಂಸ್ಥೆ",
+        "prep_hint": "ಶ್ವಾಸಕೋಶ ಮತ್ತು ಉಸಿರಾಟದ ತೊಂದರೆಗಳಿಗೆ ವಿಶೇಷ ಆಸ್ಪತ್ರೆ; ಹಳೆಯ X-ray ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "राजीव गांधी वक्ष रोग संस्थान",
+        "prep_hint": "सांस और फेफड़ों की देखभाल का विशेष अस्पताल; पुरानी X-ray साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_16",
+    "name": "ESI Hospital Rajajinagar",
+    "facility_type": "district_hospital",
+    "latitude": 12.9895,
+    "longitude": 77.5529,
+    "address": "Rajajinagar, Bengaluru, Karnataka",
+    "phone": "+91-80-23324112",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "orthopedics", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "ESIC / Health card if applicable", "Past prescriptions"],
+    "prep_notes": [
+      "24x7 casualty and multi-department care in west Bengaluru",
+      "Carry ESIC/insurance documents along with ID card"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಇ.ಎಸ್.ಐ ಆಸ್ಪತ್ರೆ ರಾಜಾಜಿನಗರ",
+        "prep_hint": "ರಾಜಾಜಿನಗರದಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "ई.एस.आई अस्पताल राजाजीनगर",
+        "prep_hint": "राजाजीनगर में 24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_17",
+    "name": "KR Hospital (Mysore Medical College)",
+    "facility_type": "district_hospital",
+    "latitude": 12.3156,
+    "longitude": 76.6523,
+    "address": "Irwin Road, Mysuru, Karnataka",
+    "phone": "+91-821-2526202",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "orthopedics", "diagnostics_lab", "pharmacy", "specialist_referral"],
+    "documents_to_carry": ["ID card", "Prior medical records or referral slips", "Current medication list"],
+    "prep_notes": [
+      "24x7 emergency care and multi-department OPD services in Mysuru",
+      "Carry previous test reports and list of allergies"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಕೆ.ಆರ್. ಆಸ್ಪತ್ರೆ ಮೈಸೂರು",
+        "prep_hint": "ಮೈಸೂರಿನಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ದಾಖಲೆಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "के.आर. अस्पताल मैसूर",
+        "prep_hint": "मैसूर में 24x7 आपातकालीन सेवा उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_18",
+    "name": "Cheluvamba Maternity & Children Hospital",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.3168,
+    "longitude": 76.6512,
+    "address": "Irwin Road, Near Railway Station, Mysuru, Karnataka",
+    "phone": "+91-821-2520512",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "maternal_child", "pediatrics", "immunization", "pharmacy"],
+    "documents_to_carry": ["ID card", "MCP / Pregnancy card", "Child immunization records"],
+    "prep_notes": [
+      "24x7 maternity, newborn, and pediatric care in Mysuru",
+      "Carry prior scan files and blood group reports"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಚೆಲುವಾಂಬ ಹೆರಿಗೆ ಮತ್ತು ಮಕ್ಕಳ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ಮೈಸೂರಿನಲ್ಲಿ 24x7 ತಾಯಿ ಮತ್ತು ಮಕ್ಕಳ ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ"
+      },
+      "hi": {
+        "name": "चेलुवाम्बा प्रसूति एवं बाल अस्पताल",
+        "prep_hint": "मैसूर में 24x7 मातृ एवं शिशु आपातकालीन सेवा उपलब्ध है"
+      }
+    }
+  },
+  {
+    "id": "hosp_19",
+    "name": "Sri Jayadeva Institute of Cardiology Mysuru",
+    "facility_type": "specialty_hospital",
+    "latitude": 12.3361,
+    "longitude": 76.6345,
+    "address": "KRS Road, Kumbarakoppal, Mysuru, Karnataka",
+    "phone": "+91-821-2421500",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "cardiology", "diagnostics_lab", "specialist_referral"],
+    "documents_to_carry": ["ID card", "ECG or cardiac reports", "Current medication list"],
+    "prep_notes": [
+      "24x7 specialized cardiac care in Mysuru",
+      "For chest pain or severe breathlessness, visit cardiac emergency immediately"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಶ್ರೀ ಜಯದೇವ ಹೃದ್ರೋಗ ಸಂಸ್ಥೆ ಮೈಸೂರು",
+        "prep_hint": "ಮೈಸೂರಿನಲ್ಲಿ 24x7 ಹೃದಯ ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ECG ವರದಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "श्री जयदेव हृदय रोग संस्थान मैसूर",
+        "prep_hint": "मैसूर में 24x7 हृदय आपातकालीन सेवा उपलब्ध है; ECG रिपोर्ट साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_20",
+    "name": "Mysuru District Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 12.3374,
+    "longitude": 76.6338,
+    "address": "KRS Road, Kumbarakoppal, Mysuru, Karnataka",
+    "phone": "+91-821-2517555",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "fever_check", "diagnostics_lab", "x_ray", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "ABHA/Health card if available"],
+    "prep_notes": [
+      "24x7 general emergency, radiology, and lab services in Mysuru",
+      "Note symptom onset and ongoing medications"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಮೈಸೂರು ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "24x7 ಸಾಮಾನ್ಯ ತುರ್ತು ಸೇವೆ ಮತ್ತು ಪ್ರಯೋಗಾಲಯ ಲಭ್ಯವಿದೆ"
+      },
+      "hi": {
+        "name": "मैसूर जिला अस्पताल",
+        "prep_hint": "24x7 सामान्य आपातकालीन सेवा और लैब उपलब्ध है"
+      }
+    }
+  },
+  {
+    "id": "hosp_21",
+    "name": "KIMS Hospital Hubballi",
+    "facility_type": "district_hospital",
+    "latitude": 15.3647,
+    "longitude": 75.124,
+    "address": "Vidyanagar, Hubballi, Dharwad, Karnataka",
+    "phone": "+91-836-2372550",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "cardiology", "maternal_child", "diagnostics_lab", "pharmacy", "specialist_referral"],
+    "documents_to_carry": ["ID card", "Past prescriptions and lab reports"],
+    "prep_notes": [
+      "24x7 emergency and referral hospital serving Hubballi-Dharwad",
+      "Keep prior prescriptions handy for quick triage"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಕಿಮ್ಸ್ ಆಸ್ಪತ್ರೆ ಹುಬ್ಬಳ್ಳಿ",
+        "prep_hint": "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡದಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "किम्स अस्पताल हुबली",
+        "prep_hint": "हुबली-धारवाड़ में 24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_22",
+    "name": "Belagavi District Hospital (BIMS)",
+    "facility_type": "district_hospital",
+    "latitude": 15.8528,
+    "longitude": 74.5089,
+    "address": "Dr. Ambedkar Road, Belagavi, Karnataka",
+    "phone": "+91-831-2422400",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions", "ABHA/Health card if available"],
+    "prep_notes": [
+      "24x7 emergency care and OPD guidance in Belagavi",
+      "Note when symptoms started and medicines taken so far"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಬೆಳಗಾವಿ ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ಬೆಳಗಾವಿಯಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ಚೀಟಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "बेलगावी जिला अस्पताल",
+        "prep_hint": "बेलगावी में 24x7 आपातकालीन सेवा उपलब्ध है; पुराने पर्चे साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_23",
+    "name": "McGann District Hospital (SIMS)",
+    "facility_type": "district_hospital",
+    "latitude": 13.9299,
+    "longitude": 75.5681,
+    "address": "Hospital Road, Shivamogga, Karnataka",
+    "phone": "+91-8182-222205",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Prior medical records or prescriptions"],
+    "prep_notes": [
+      "24x7 emergency and general care in Shivamogga",
+      "Carry previous reports and current medicine list"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಮೆಗ್ಗಾನ್ ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ ಶಿವಮೊಗ್ಗ",
+        "prep_hint": "ಶಿವಮೊಗ್ಗದಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಗುರುತಿನ ಚೀಟಿ ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "मेगान जिला अस्पताल शिवमोग्गा",
+        "prep_hint": "शिवमोग्गा में 24x7 आपातकालीन सेवा उपलब्ध है; पहचान पत्र साथ लाएं"
+      }
+    }
+  },
+  {
+    "id": "hosp_24",
+    "name": "Udupi District Government Hospital",
+    "facility_type": "district_hospital",
+    "latitude": 13.3409,
+    "longitude": 74.7421,
+    "address": "Ajjarkad, Udupi, Karnataka",
+    "phone": "+91-820-2520420",
+    "hours": "Open 24x7",
+    "open_hour": 0,
+    "close_hour": 24,
+    "is_24x7": true,
+    "urgent_care_ready": true,
+    "services": ["emergency", "general_opd", "maternal_child", "diagnostics_lab", "pharmacy"],
+    "documents_to_carry": ["ID card", "Past prescriptions or lab reports"],
+    "prep_notes": [
+      "24x7 emergency and general care in Ajjarkad, Udupi",
+      "Keep emergency contacts and prior medical records handy"
+    ],
+    "i18n": {
+      "kn": {
+        "name": "ಉಡುಪಿ ಜಿಲ್ಲಾ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ",
+        "prep_hint": "ಉಡುಪಿಯಲ್ಲಿ 24x7 ತುರ್ತು ಸೇವೆ ಲಭ್ಯವಿದೆ; ಹಳೆಯ ವರದಿಗಳನ್ನು ತನ್ನಿ"
+      },
+      "hi": {
+        "name": "उडुपी जिला सरकारी अस्पताल",
+        "prep_hint": "उडुपी में 24x7 आपातकालीन सेवा उपलब्ध है; पुरानी रिपोर्ट साथ लाएं"
+      }
+    }
+  }
+]

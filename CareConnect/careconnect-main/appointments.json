@@ -1,0 +1,61 @@
+[
+  {
+    "booking_id": "CC-3490",
+    "status": "Confirmed (Pre-Visit OPD Token)",
+    "facility_id": "hosp_12",
+    "facility_name": "Vani Vilas Women and Children Hospital",
+    "address": "K.R. Road, Fort, Bengaluru, Karnataka",
+    "department_specialist": "Senior OBG Specialist (Maternity Unit)",
+    "patient_name": "sia",
+    "phone": "98997867797",
+    "preferred_date": "2026-12-04",
+    "preferred_slot": "Morning OPD (09:30 AM - 12:30 PM)",
+    "concern": "pregnancy and maternity care",
+    "documents_to_carry": [
+      "ID card",
+      "MCP / Pregnancy card",
+      "Prior ultrasound or pediatric records"
+    ],
+    "created_at": "2026-12-04 17:08",
+    "note": "Pre-visit OPD token reservation. Present this token ID and your ID card at the facility registration counter."
+  },
+  {
+    "booking_id": "CC-2148",
+    "status": "Confirmed (Pre-Visit OPD Token)",
+    "facility_id": "phc_06",
+    "facility_name": "ವಾಮಂಜೂರು ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+    "address": "Vamanjoor, Mangaluru, Dakshina Kannada, Karnataka",
+    "department_specialist": "PHC Duty Medical Officer",
+    "patient_name": "disha",
+    "phone": "456876534",
+    "preferred_date": "2026-12-04",
+    "preferred_slot": "Morning OPD (09:30 AM - 12:30 PM)",
+    "concern": "general fever checkup",
+    "documents_to_carry": [
+      "ID card",
+      "Past prescriptions"
+    ],
+    "created_at": "2026-12-04 17:18",
+    "note": "Pre-visit OPD token reservation. Present this token ID and your ID card at the facility registration counter."
+  },
+  {
+    "booking_id": "CC-8729",
+    "status": "Confirmed (Pre-Visit OPD Token)",
+    "facility_id": "hosp_13",
+    "facility_name": "Indira Gandhi Institute of Child Health (IGICH)",
+    "address": "South Hospital Complex, Dharmaram College Post, Bengaluru, Karnataka",
+    "department_specialist": "Pediatric Infectious Disease & Fever Unit",
+    "patient_name": "ggg",
+    "phone": "123456788765",
+    "preferred_date": "2026-12-04",
+    "preferred_slot": "Morning OPD (09:30 AM - 12:30 PM)",
+    "concern": "general fever checkup",
+    "documents_to_carry": [
+      "Child's vaccination card",
+      "Parent ID card",
+      "Previous pediatric prescriptions"
+    ],
+    "created_at": "2026-12-04 17:20",
+    "note": "Pre-visit OPD token reservation. Present this token ID and your ID card at the facility registration counter."
+  }
+]
